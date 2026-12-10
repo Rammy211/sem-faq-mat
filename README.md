@@ -9,7 +9,7 @@ short_description: Semantic FAQ matching for banking questions (Banking77, FAISS
 ---
 
 # Semantic FAQ Matcher
-
+**Live demo:** PASTE_YOUR_LINK_HERE
 A customer-support assistant that reads a banking question written in the user's own words and returns the most relevant FAQ answer, using sentence embeddings instead of keyword matching.
 
 ## Purpose
