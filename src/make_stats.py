@@ -25,18 +25,12 @@ test_emb = encode(test.text, show_progress=True)
 
 sim = test_emb @ all_emb.T
 top = sim.max(axis=1)
-pred = labels[sim.argmax(axis=1)]
-correct = pred == y_test
 
 per_intent = np.stack([sim[:, labels == i].max(axis=1) for i in range(len(names))], axis=1)
 metrics = rank_metrics(per_intent, y_test)
 
 lo, hi, bins = 0.4, 1.0, 24
 counts, _ = np.histogram(np.clip(top, lo, hi - 1e-6), bins=bins, range=(lo, hi))
-
-cats = pd.DataFrame({"cat": [category_of(names[i]) for i in y_test], "ok": correct})
-by_cat = (cats.groupby("cat").agg(n=("ok", "size"), acc=("ok", "mean"))
-          .sort_values("n", ascending=False))
 
 stats = {
     "n_faqs": len(faq),
@@ -55,7 +49,6 @@ stats = {
         "medium": int(((top >= CONFIDENCE_THRESHOLD) & (top < HIGH_CONFIDENCE)).sum()),
         "low": int((top < CONFIDENCE_THRESHOLD).sum()),
     },
-    "by_category": {c: {"n": int(r["n"]), "acc": float(r["acc"])} for c, r in by_cat.iterrows()},
 }
 
 out = ARTIFACTS_DIR / "dashboard_stats.json"
@@ -64,5 +57,4 @@ out.write_text(json.dumps(stats, indent=2), encoding="utf-8")
 print("\nUnmapped intents:", [n for n in names if category_of(n) == "Other"] or "none")
 print({k: round(v, 4) for k, v in metrics.items()})
 print("Levels:", stats["levels"])
-print(by_cat.round(3))
 print(f"\nSaved {out}")

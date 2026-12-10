@@ -3,6 +3,8 @@ import time
 
 from src.config import CONFIDENCE_THRESHOLD, HIGH_CONFIDENCE
 
+ANSWER_PREVIEW_LIMIT = 5
+
 
 def esc(x):
     return html.escape(str(x))
@@ -126,35 +128,24 @@ def result_card(last):
             f'{note}</div>')
 
 
-def answer_card(last):
-    alts = "".join(f'<div class="alt"><span>{esc(r["question"])}</span><b>{r["score"]:.2f}</b></div>'
-                   for r in last["results"])
-    return (f'<div class="result"><div class="muted">FAQ answer</div>'
-            f'<div class="answer">{esc(last["answer"])}</div>'
-            f'<div class="muted" style="margin-top:.7rem">Other possible matches</div>{alts}</div>')
+def answer_results(last, show_more=False):
+    if not last or not last["results"]:
+        return '<div class="empty">Run a match to see related answers here.</div>'
 
-
-def cat_bars(by_cat):
-    out = ""
-    for i, (name, v) in enumerate(by_cat.items()):
-        pct = v["acc"] * 100
-        out += (f'<div class="cat"><div class="cat-name">{esc(name)}</div>'
-                f'<div class="bar"><div class="fill g{i % 4}" style="width:{pct:.1f}%"></div></div>'
-                f'<div class="cat-pct">{pct:.0f}%</div></div>')
+    results = (last["results"] if show_more
+               else last["results"][:ANSWER_PREVIEW_LIMIT])
+    out = f'<div class="muted">Answers for: {esc(last["query"])}</div>'
+    for rank, result in enumerate(results, start=1):
+        cls = level(result["score"])
+        out += (
+            f'<div class="answer-item"><div class="answer-result-head">'
+            f'<span class="answer-rank">{rank}</span>'
+            f'<span class="pill {cls}">{round(result["score"] * 100)}%</span></div>'
+            f'<div class="answer-content"><div class="row-q">{esc(result["question"])}</div>'
+            f'<div class="answer">{esc(result["answer"])}</div></div></div>'
+        )
     return out
 
-
-def model_info(stats, model_name, built):
-    rows = [("Model", model_name),
-            ("Embedding size", f'{stats["dim"]} dimensions'),
-            ("Search", "FAISS · cosine similarity"),
-            ("Index", f'{stats["n_vectors"]:,} vectors'),
-            ("Threshold", f"{CONFIDENCE_THRESHOLD} (high ≥ {HIGH_CONFIDENCE})")]
-    body = "".join(f'<div><span class="k">{k}:</span> {esc(v)}</div>' for k, v in rows)
-    return (f'<div class="model"><span class="tag">Model info</span>'
-            f'<div style="margin-top:.5rem">{body}</div>'
-            f'<div class="good" style="margin-top:.4rem">● Status: Online · Index built {built}</div></div>')
-    
 
 def session_stats(history):
     if not history:

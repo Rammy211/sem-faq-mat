@@ -1,5 +1,5 @@
 ---
-title: Semantic FAQ Matcher
+title: Banking Semantic FAQ Matcher
 colorFrom: indigo
 colorTo: purple
 sdk: docker
