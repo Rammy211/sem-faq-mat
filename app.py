@@ -144,7 +144,7 @@ with left:
 
     with st.container(key="panel_top"):
         a, b = st.columns([3, 1])
-        a.markdown(ui.title("Top Matched FAQs", "Your most recent queries in this session"),
+        a.markdown(ui.title("Top Matched FAQs", "Your recent queries"),
                    unsafe_allow_html=True)
     
 # ---------- Right column ----------
