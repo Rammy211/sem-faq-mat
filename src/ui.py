@@ -50,7 +50,7 @@ def perf_header(sub):
 
 
 def area_chart(lo, hi, counts, threshold, marks=()):
-    W, H, L, R, T, B = 640, 240, 46, 14, 16, 34
+    W, H, L, R, T, B = 640, 240, 14, 14, 16, 34
     ymax = max(max(counts) * 1.12, 1)
     X = lambda s: L + (W - L - R) * (s - lo) / (hi - lo)
     Y = lambda v: T + (H - T - B) * (1 - v / ymax)
@@ -62,8 +62,7 @@ def area_chart(lo, hi, counts, threshold, marks=()):
     g = ""
     for k in range(5):
         v = ymax * k / 4
-        g += (f'<line class="gl" x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
-              f'<text class="gt" x="{L - 8}" y="{Y(v) + 4:.1f}" text-anchor="end">{round(v)}</text>')
+        g += f'<line class="gl" x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}"/>'
     for k in range(int(round((hi - lo) / 0.1)) + 1):
         s = lo + 0.1 * k
         g += f'<text class="gt" x="{X(s):.1f}" y="{H - 10}" text-anchor="middle">{s:.1f}</text>'
