@@ -80,7 +80,7 @@ def area_chart(lo, hi, counts, threshold, marks=()):
             '<stop offset="0" style="stop-color:var(--accent);stop-opacity:.5"/>'
             '<stop offset="1" style="stop-color:var(--accent);stop-opacity:.02"/>'
             '</linearGradient></defs>'
-            f'{g}<path d="{area}" fill="url(#ga)"/>'
+            f'{g}<path d="{g}" fill="url(#ga)"/>'
             f'<line class="thr" x1="{tx:.1f}" x2="{tx:.1f}" y1="{T}" y2="{H - B}"/>'
             f'<text class="gt" x="{tx + 6:.1f}" y="{T + 10}" style="fill:var(--warn)">'
             f'threshold {threshold}</text>{pins}</svg>')
