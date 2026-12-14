@@ -143,11 +143,13 @@ with left:
         st.markdown(ui.session_stats(hist), unsafe_allow_html=True)    
 
     with st.container(key="panel_top"):
-        a, b = st.columns([3, 1])
-        a.markdown(ui.title("Top Matched FAQs", "Your most recent queries in this session"),
+        a, b = st.columns([3.4, 1])
+        a.markdown(ui.title("Recent Queries", "Your most recent queries in this session"),
                    unsafe_allow_html=True)
-        b.button("↻ Reset", key="reset_btn", on_click=reset_session,
-                 disabled=not hist, use_container_width=True)
+        csv = (pd.DataFrame(hist).drop(columns=["ts", "answer"]).to_csv(index=False)
+               if hist else "")
+        b.download_button("Export CSV", csv, "session_matches.csv", "text/csv",
+                          disabled=not hist, width="stretch")
         st.markdown(ui.match_rows(hist), unsafe_allow_html=True)
 
 # ---------- Right column ----------
