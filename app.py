@@ -5,7 +5,7 @@ from datetime import datetime
 import pandas as pd
 import streamlit as st
 
-from src import ui
+from src import chat_view, ui
 from src.categories import category_of
 from src.config import ARTIFACTS_DIR, CONFIDENCE_THRESHOLD
 from src.matcher import FAQMatcher
@@ -40,6 +40,7 @@ ss.setdefault("theme", "Dark")
 ss.setdefault("history", [])
 ss.setdefault("last", None)
 ss.setdefault("show_more_results", False)
+ss.setdefault("view", "Chatbot")
 
 
 # ---------- Callbacks (run before the page redraws) ----------
@@ -98,6 +99,8 @@ with c1:
         unsafe_allow_html=True)
 with c2:
     with st.container(key="themebox"):
+        st.radio("View", ["Chatbot", "Dashboard"], key="view", horizontal=True, 
+                 label_visibility="collapsed")
         st.radio("Theme", list(THEMES), key="theme", horizontal=True,
                  label_visibility="collapsed")
 with c3:
@@ -105,6 +108,9 @@ with c3:
               disabled=not ss.history, width="stretch")
 
 # KPI cards
+if ss.view == "Chatbot":
+    chat_view.render(matcher)
+    st.stop()
 hist = ss.history
 n = len(hist)
 matched = sum(h["confident"] for h in hist)
