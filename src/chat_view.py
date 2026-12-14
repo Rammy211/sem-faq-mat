@@ -110,16 +110,13 @@ def reset_chat():
     st.session_state.chat = [{"role": "bot", "text": GREETING, "ts": now(), "kind": "small"}]
     st.session_state.fb_given = False
 
-
 def bubble(m):
     if m["role"] == "user":
         return (f'<div class="cb-row user"><div><div class="cb-bub user">{esc(m["text"])}</div>'
                 f'<div class="cb-ts user">✓ {m["ts"]}</div></div></div>')
-    meta = ""
-    if m.get("kind") in ("high", "medium"):
-        meta = f'<div class="cb-meta">Matched: {esc(m["question"])} · {m["score"] * 100:.0f}%</div>'
     return (f'<div class="cb-row"><div class="cb-av">💬</div><div>'
-            f'<div class="cb-bub bot">{esc(m["text"])}</div>{meta}<div class="cb-ts">{m["ts"]}</div></div></div>')
+            f'<div class="cb-bub bot">{esc(m["text"])}</div>'
+            f'<div class="cb-ts">{m["ts"]}</div></div></div>')
 
 
 def render(matcher):
