@@ -123,8 +123,7 @@ k[0].markdown(ui.kpi("📄", "Total FAQs", f'{stats["n_faqs"]}',
 k[1].markdown(ui.kpi("🎯", "Matched Queries", f"{matched}",
                      f"{matched / n * 100:.1f}% match rate · this session" if n else "Run a query to start",
                      "good" if n else ""), unsafe_allow_html=True)
-k[2].markdown(ui.kpi("📊", "Avg. Confidence", f"{avg_conf * 100:.1f}%" if n else "—",
-                     f'Test-set average {stats["mean_score"] * 100:.1f}%', "good"),
+k[2].markdown(ui.kpi("📊", "Avg. Confidence", f"{avg_conf * 100:.1f}%" if n else "—"),
               unsafe_allow_html=True)
 k[3].markdown(ui.kpi("⏱️", "Avg. Response Time", f"{avg_ms:.0f} ms" if n else "—",
                      "per query · this session"), unsafe_allow_html=True)
