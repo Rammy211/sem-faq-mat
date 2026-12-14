@@ -117,14 +117,13 @@ matched = sum(h["confident"] for h in hist)
 avg_conf = sum(h["score"] for h in hist) / n if n else None
 avg_ms = sum(h["ms"] for h in hist) / n if n else None
 
-k = st.columns(4)
-k[0].markdown(ui.kpi("📄", "Total FAQs", f'{stats["n_faqs"]}',
-                     f'{stats["n_train"]:,} example queries indexed'), unsafe_allow_html=True)
-k[1].markdown(ui.kpi("🎯", "Matched Queries", f"{matched}", "&nbsp;"), 
+k = st.columns(3)
+
+k[0].markdown(ui.kpi("🎯", "Matched Queries", f"{matched}", "&nbsp;"), 
               unsafe_allow_html=True)
-k[2].markdown(ui.kpi("📊", "Avg. Confidence", f"{avg_conf * 100:.1f}%" if n else "—", "&nbsp;"),
+k[1].markdown(ui.kpi("📊", "Avg. Confidence", f"{avg_conf * 100:.1f}%" if n else "—", "&nbsp;"),
               unsafe_allow_html=True)
-k[3].markdown(ui.kpi("⏱️", "Avg. Response Time", f"{avg_ms:.0f} ms" if n else "—",
+k[2].markdown(ui.kpi("⏱️", "Avg. Response Time", f"{avg_ms:.0f} ms" if n else "—",
                      "per query · this session"), unsafe_allow_html=True)
 
 st.write("")
