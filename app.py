@@ -133,7 +133,7 @@ left, right = st.columns([1.55, 1], gap="medium")
 with left:
     with st.container(key="panel_perf"):
         st.markdown(ui.perf_header(
-            f'Top-1 similarity score on {stats["n_test"]:,} test queries · dots = your queries'),
+            f'Dots = your queries'),
             unsafe_allow_html=True)
         h = stats["hist"]
         marks = [(x["score"], ui.level(x["score"])) for x in hist]
