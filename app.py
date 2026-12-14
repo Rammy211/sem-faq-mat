@@ -142,7 +142,6 @@ with left:
         marks = [(x["score"], ui.level(x["score"])) for x in hist]
         st.markdown(ui.area_chart(h["lo"], h["hi"], h["counts"], CONFIDENCE_THRESHOLD, marks),
                     unsafe_allow_html=True)
-        st.markdown(ui.level_stats(stats["levels"], stats["n_test"]), unsafe_allow_html=True)
         st.markdown(ui.session_stats(hist), unsafe_allow_html=True)    
 
     with st.container(key="panel_top"):
