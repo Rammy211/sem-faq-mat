@@ -9,8 +9,7 @@ import streamlit as st
 from src.categories import category_of
 from src.config import ARTIFACTS_DIR, CONFIDENCE_THRESHOLD, HIGH_CONFIDENCE
 
-GREETING = ("Hello! 👋 I'm the Banking FAQ Assistant. Ask me about cards, transfers, "
-            "top-ups, ATMs, exchange rates or your account.")
+GREETING = ("Hello! 👋 I'm the Banking FAQ Assistant. Ask me about anything related to Bank.")
 STARTERS = ["How do I order a card?", "Why was I charged twice?", "I forgot my passcode"]
 SMALL = [
     (r"^\s*(hi|hello|hey|good (morning|afternoon|evening))\W*$", "Hello! 👋 How can I help you today?"),
